@@ -77,7 +77,8 @@ export default function Home() {
         <CardFooter>
           <p className="text-xs text-muted-foreground">
             Edit <code className="font-mono">src/app/page.tsx</code>, commit,
-            push — Vercel redeploys automatically.
+            push — Vercel redeploys automatically.{" "}
+            <span className="font-medium text-primary">Auto-deploy verified.</span>
           </p>
         </CardFooter>
       </Card>
