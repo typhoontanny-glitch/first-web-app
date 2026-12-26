@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { Suspense } from "react";
+import { Check } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { HomeAuthActions } from "@/components/home-auth-actions";
 import {
   Card,
   CardContent,
@@ -10,13 +11,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 
-const checks = [
-  "Next.js 16 (App Router) + TypeScript",
-  "Tailwind CSS 4",
-  "shadcn/ui components (Button, Card, Input)",
-  "GitHub + Vercel auto-deploy",
+const wired = [
+  "Supabase Auth — email + password sign up and sign in",
+  "Postgres notes table with Row Level Security",
+  "Create, edit, and delete from Server Actions",
+  "Sessions refreshed on every request by Next.js Proxy",
 ];
 
 export default function Home() {
@@ -24,61 +24,53 @@ export default function Home() {
     <main className="flex flex-1 flex-col items-center justify-center gap-10 px-6 py-16">
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
         <p className="text-sm font-medium text-muted-foreground">
-          Phase 4 · Setup smoke test
+          Phase 5 · Notes on Supabase
         </p>
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          First web app is alive
+          Notes that only you can see
         </h1>
         <p className="text-lg text-muted-foreground">
-          This throwaway app proves the whole pipeline works: pnpm, Next.js,
-          Tailwind CSS, shadcn/ui, GitHub, and Vercel.
+          Sign up with email and password, then create, edit, and delete notes.
+          Row Level Security in Postgres keeps every note private to its owner.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button asChild size="lg">
-            <Link href="/about">
-              Go to About <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a
-              href="https://ui.shadcn.com/docs/components"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Browse shadcn/ui
-            </a>
-          </Button>
-        </div>
+        <Suspense
+          fallback={
+            <div className="h-9 w-64 animate-pulse rounded-lg bg-muted" />
+          }
+        >
+          <HomeAuthActions />
+        </Suspense>
       </div>
 
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Stack checklist</CardTitle>
+          <CardTitle>What&apos;s wired up</CardTitle>
           <CardDescription>
-            Everything below is rendered with Tailwind CSS and shadcn/ui.
+            A real database and real auth behind this page.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+        <CardContent>
           <ul className="flex flex-col gap-2 text-sm">
-            {checks.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <Check className="size-4 text-primary" aria-hidden="true" />
+            {wired.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
                 {item}
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="text-sm font-medium">
-              Sample input
-            </label>
-            <Input id="email" type="email" placeholder="you@example.com" />
-          </div>
         </CardContent>
         <CardFooter>
           <p className="text-xs text-muted-foreground">
-            Edit <code className="font-mono">src/app/page.tsx</code>, commit,
-            push — Vercel redeploys automatically.{" "}
-            <span className="font-medium text-primary">Auto-deploy verified.</span>
+            Next.js · Tailwind CSS · shadcn/ui · Supabase ·{" "}
+            <Link
+              href="/about"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              About
+            </Link>
           </p>
         </CardFooter>
       </Card>

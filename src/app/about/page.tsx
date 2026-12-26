@@ -22,18 +22,19 @@ export default function AboutPage() {
         <CardHeader>
           <CardTitle>About this app</CardTitle>
           <CardDescription>
-            A second route, rendered with the same layout and components.
+            A practice app used to verify the full web pipeline end to end.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 text-sm text-muted-foreground">
           <p>
-            <code className="font-mono">first-web-app</code> exists only to
-            verify the development pipeline end to end: local dev server,
-            Tailwind CSS, shadcn/ui, GitHub, and Vercel auto-deploy.
+            <code className="font-mono">first-web-app</code> started as a setup
+            smoke test for Next.js, Tailwind CSS, shadcn/ui, GitHub, and
+            Vercel. Phase 5 added Supabase: email + password auth and a private
+            notes table protected by Row Level Security.
           </p>
           <p>
-            It is not a real product. Next up is Phase 5: a real database,
-            authentication, and row-level security with Supabase.
+            Create an account, add a few notes, and they will show up only for
+            you — every database request runs under your own session.
           </p>
         </CardContent>
       </Card>
