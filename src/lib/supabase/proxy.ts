@@ -47,7 +47,10 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Protected routes: must be signed in.
-  if (!isSignedIn && (pathname === "/notes" || pathname.startsWith("/notes/"))) {
+  if (
+    !isSignedIn &&
+    (pathname === "/notes" || pathname.startsWith("/notes/"))
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = "";

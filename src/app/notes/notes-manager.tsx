@@ -86,11 +86,7 @@ export function NotesManager({ email, notes, loadError }: NotesManagerProps) {
                 disabled={pending}
               />
               <Button type="submit" disabled={pending}>
-                {pending ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <Plus />
-                )}
+                {pending ? <Loader2 className="animate-spin" /> : <Plus />}
                 Add note
               </Button>
             </div>

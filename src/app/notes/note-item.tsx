@@ -58,7 +58,10 @@ export function NoteItem({ note }: { note: Note }) {
     <Card size="sm">
       <CardContent className="flex flex-col gap-2">
         {editing ? (
-          <form onSubmit={handleSave} className="flex flex-col gap-2 sm:flex-row">
+          <form
+            onSubmit={handleSave}
+            className="flex flex-col gap-2 sm:flex-row"
+          >
             <Input
               aria-label="Edit note title"
               value={title}
@@ -120,11 +123,7 @@ export function NoteItem({ note }: { note: Note }) {
                 disabled={pending}
                 onClick={handleDelete}
               >
-                {pending ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <Trash2 />
-                )}
+                {pending ? <Loader2 className="animate-spin" /> : <Trash2 />}
               </Button>
             </div>
           </div>
