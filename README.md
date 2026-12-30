@@ -52,7 +52,7 @@ For this demo app, Supabase **Confirm email** is turned off (Authentication → 
 | `pnpm dev`                          | Dev server (http://localhost:3000)                            |
 | `pnpm build` / `pnpm start`         | Production build / serve it                                   |
 | `pnpm lint`                         | ESLint                                                        |
-| `pnpm typecheck`                    | `tsc --noEmit`                                                |
+| `pnpm typecheck`                    | `next typegen` (route types) then `tsc --noEmit`              |
 | `pnpm test`                         | Unit + component tests (Vitest, single run)                   |
 | `pnpm test:watch`                   | Vitest watch mode                                             |
 | `pnpm test:e2e`                     | Playwright E2E (runs `pnpm start` automatically; build first) |
