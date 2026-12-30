@@ -28,9 +28,9 @@ export default function AboutPage() {
         <CardContent className="flex flex-col gap-4 text-sm text-muted-foreground">
           <p>
             <code className="font-mono">first-web-app</code> started as a setup
-            smoke test for Next.js, Tailwind CSS, shadcn/ui, GitHub, and
-            Vercel. Phase 5 added Supabase: email + password auth and a private
-            notes table protected by Row Level Security.
+            smoke test for Next.js, Tailwind CSS, shadcn/ui, GitHub, and Vercel.
+            Phase 5 added Supabase: email + password auth and a private notes
+            table protected by Row Level Security.
           </p>
           <p>
             Create an account, add a few notes, and they will show up only for

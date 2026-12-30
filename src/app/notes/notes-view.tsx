@@ -11,7 +11,8 @@ export async function NotesView() {
   await connection();
 
   const supabase = await createClient();
-  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+  const { data: claimsData, error: claimsError } =
+    await supabase.auth.getClaims();
   const claims = claimsData?.claims;
 
   // The Proxy already redirects guests, but never trust that alone.

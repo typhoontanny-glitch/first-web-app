@@ -3,21 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { cleanTitle, isValidNoteId } from "@/lib/notes";
 import { createClient } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/types";
-
-const MAX_TITLE_LENGTH = 200;
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function cleanTitle(value: unknown) {
-  const title = typeof value === "string" ? value.trim() : "";
-  if (!title) return { error: "Title is required." };
-  if (title.length > MAX_TITLE_LENGTH) {
-    return { error: `Title must be ${MAX_TITLE_LENGTH} characters or fewer.` };
-  }
-  return { title };
-}
 
 /** Returns the verified user id, or an error string when not signed in. */
 async function getVerifiedUserId() {
@@ -29,11 +17,11 @@ async function getVerifiedUserId() {
 }
 
 export async function createNote(titleInput: string): Promise<ActionResult> {
-  const auth = await getVerifiedUserId();
-  if ("error" in auth) return { error: auth.error };
-
   const parsed = cleanTitle(titleInput);
   if ("error" in parsed) return { error: parsed.error };
+
+  const auth = await getVerifiedUserId();
+  if ("error" in auth) return { error: auth.error };
 
   const { error } = await auth.supabase
     .from("notes")
@@ -48,7 +36,7 @@ export async function updateNote(
   id: string,
   titleInput: string
 ): Promise<ActionResult> {
-  if (!UUID_RE.test(id)) return { error: "Invalid note." };
+  if (!isValidNoteId(id)) return { error: "Invalid note." };
 
   const auth = await getVerifiedUserId();
   if ("error" in auth) return { error: auth.error };
@@ -71,7 +59,7 @@ export async function updateNote(
 }
 
 export async function deleteNote(id: string): Promise<ActionResult> {
-  if (!UUID_RE.test(id)) return { error: "Invalid note." };
+  if (!isValidNoteId(id)) return { error: "Invalid note." };
 
   const auth = await getVerifiedUserId();
   if ("error" in auth) return { error: auth.error };
